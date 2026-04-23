@@ -120,7 +120,7 @@ This project implements a **complete Student Management System** using MySQL. It
 
 **📸 MySQL Output:**
 
-![Departments Table](DEPARTMENTS.png)
+(DEPARTMENTS.png)
 
 ---
 
