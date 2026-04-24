@@ -663,6 +663,9 @@ StudentManagementSystem/
 ```
 
 ---
+## 👨‍💻 Author
+
+**Dhruv Prajapati**
 
 <div align="center">
 
