@@ -593,52 +593,6 @@ GROUP BY student_id;
 
 ---
 
-## ⚡ Key Queries Snapshot
-
-```sql
--- 🏅 Rank students by marks using Window Function
-SELECT student_id, marks_obtained,
-  RANK() OVER (ORDER BY marks_obtained DESC) AS rank_no
-FROM Grades;
-```
-
-```sql
--- 📊 Categorize attendance per student using CASE
-SELECT student_id,
-  CASE
-    WHEN COUNT(CASE WHEN status='Present' THEN 1 END)*100/COUNT(*) > 80 THEN 'Regular'
-    WHEN COUNT(CASE WHEN status='Present' THEN 1 END)*100/COUNT(*) BETWEEN 50 AND 80 THEN 'Irregular'
-    ELSE 'Defaulter'
-  END AS category
-FROM Attendance
-GROUP BY student_id;
-```
-
-```sql
--- 🔗 INNER JOIN — Students with their departments
-SELECT s.name, d.department_name
-FROM Students s
-INNER JOIN Departments d ON s.department_id = d.department_id;
-```
-
-```sql
--- 📈 Students scoring above average marks (Subquery)
-SELECT * FROM Grades
-WHERE marks_obtained > (SELECT AVG(marks_obtained) FROM Grades);
-```
-
-```sql
--- 🎯 Performance label using CASE expression
-SELECT student_id, marks_obtained,
-  CASE
-    WHEN marks_obtained > 90 THEN 'Excellent'
-    WHEN marks_obtained BETWEEN 75 AND 90 THEN 'Good'
-    ELSE 'Needs Improvement'
-  END AS performance
-FROM Grades;
-```
-
----
 
 ## 🔐 Constraints & Keys Summary
 
