@@ -1,8 +1,10 @@
 # 🎓 Student Management System — SQL Project
 
-![SQL](https://img.shields.io/badge/Database-MySQL-blue?style=for-the-badge&logo=mysql&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Complete-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Academic-orange?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/Language-SQL-orange?style=for-the-badge&logo=databricks&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen?style=for-the-badge)
+![Tables](https://img.shields.io/badge/Tables-7-purple?style=for-the-badge)
+![Records](https://img.shields.io/badge/Records-70+-red?style=for-the-badge)
 
 > A fully structured relational database project built with **MySQL**, covering real-world academic operations — from student enrollment and attendance tracking to grades and faculty management.
 
@@ -93,6 +95,284 @@ The database `d` consists of **7 interrelated tables** following proper normaliz
 ![Grades Table](TABLES/g1.png)
 
 ---
+### 🔧 1. CRUD Operations
+
+```sql
+-- INSERT a new student (with NULL email)
+INSERT INTO Students VALUES
+(11,'Rohit','2003-01-01','Male',NULL,'9999999999','Surat','2023-06-01',1);
+
+-- UPDATE phone number
+UPDATE Students
+SET phone_number = '8888888888'
+WHERE student_id = 1;
+
+-- DELETE a student
+DELETE FROM Students WHERE student_id = 11;
+```
+
+---
+
+### 🔍 2. SQL Clauses — WHERE, HAVING, LIMIT
+
+```sql
+-- Students in Computer Science department
+SELECT s.*
+FROM Students s
+JOIN Departments d ON s.department_id = d.department_id
+WHERE d.department_name = 'Computer Science';
+
+-- Top 10 highest scoring students
+SELECT * FROM Grades
+ORDER BY marks_obtained DESC
+LIMIT 10;
+
+-- Students with attendance below 75%
+SELECT student_id,
+  COUNT(CASE WHEN status='Present' THEN 1 END)*100/COUNT(*) AS attendance_percentage
+FROM Attendance
+GROUP BY student_id
+HAVING COUNT(CASE WHEN status='Present' THEN 1 END)*100/COUNT(*) < 75;
+```
+
+---
+
+### ⚙️ 3. SQL Operators — AND, OR, NOT
+
+```sql
+-- Students with marks below 50 (failing)
+SELECT g.student_id
+FROM Grades g
+WHERE marks_obtained < 50;
+
+-- Students with marks > 90 OR marked Present
+SELECT DISTINCT s.student_id
+FROM Students s
+LEFT JOIN Grades g ON s.student_id = g.student_id
+LEFT JOIN Attendance a ON s.student_id = a.student_id
+WHERE g.marks_obtained > 90 OR a.status = 'Present';
+
+-- Faculty NOT assigned to any course
+SELECT * FROM Faculty
+WHERE faculty_id NOT IN (SELECT faculty_id FROM Courses);
+```
+
+---
+
+### 📊 4. ORDER BY & GROUP BY
+
+```sql
+-- Alphabetical list of students
+SELECT * FROM Students ORDER BY name;
+
+-- Count students per department
+SELECT department_id, COUNT(*) AS total_students
+FROM Students
+GROUP BY department_id;
+
+-- Average marks per course
+SELECT course_id, AVG(marks_obtained) AS avg_marks
+FROM Grades
+GROUP BY course_id;
+```
+
+---
+
+### 🧮 5. Aggregate Functions
+
+```sql
+-- Average attendance count
+SELECT AVG(att_count)
+FROM (
+  SELECT COUNT(*) AS att_count
+  FROM Attendance
+  WHERE status='Present'
+  GROUP BY student_id
+);
+
+-- Highest & lowest marks per course
+SELECT course_id,
+  MAX(marks_obtained) AS highest,
+  MIN(marks_obtained) AS lowest
+FROM Grades
+GROUP BY course_id;
+
+-- Total students per department
+SELECT department_id, COUNT(*)
+FROM Students
+GROUP BY department_id;
+```
+
+---
+
+### 🔗 6. JOINs
+
+```sql
+-- INNER JOIN: Students with their department names
+SELECT s.name, d.department_name
+FROM Students s
+INNER JOIN Departments d ON s.department_id = d.department_id;
+
+-- LEFT JOIN: Students NOT enrolled in any course
+SELECT s.*
+FROM Students s
+LEFT JOIN Enrollments e ON s.student_id = e.student_id
+WHERE e.student_id IS NULL;
+
+-- RIGHT JOIN: Courses without a faculty assigned
+SELECT c.*
+FROM Faculty f
+RIGHT JOIN Courses c ON f.faculty_id = c.faculty_id
+WHERE f.faculty_id IS NULL;
+
+-- FULL OUTER JOIN (via UNION): All students with or without grades
+SELECT s.student_id, g.grade
+FROM Students s LEFT JOIN Grades g ON s.student_id = g.student_id
+UNION
+SELECT s.student_id, g.grade
+FROM Students s RIGHT JOIN Grades g ON s.student_id = g.student_id;
+```
+
+---
+
+### 🔄 7. Subqueries
+
+```sql
+-- Students with marks above class average
+SELECT *
+FROM Grades
+WHERE marks_obtained > (SELECT AVG(marks_obtained) FROM Grades);
+
+-- Students absent more than 10 times
+SELECT student_id
+FROM Attendance
+WHERE status='Absent'
+GROUP BY student_id
+HAVING COUNT(*) > 10;
+```
+
+---
+
+### 📅 8. Date Functions
+
+```sql
+-- Extract month from attendance date
+SELECT MONTH(attendance_date) AS month FROM Attendance;
+
+-- Years since student admission
+SELECT student_id,
+  YEAR(CURDATE()) - YEAR(admission_date) AS years
+FROM Students;
+
+-- Format date as DD-MM-YYYY
+SELECT DATE_FORMAT(attendance_date,'%d-%m-%Y') FROM Attendance;
+```
+
+---
+
+### 🔤 9. String Functions
+
+```sql
+-- Uppercase faculty names
+SELECT UPPER(name) FROM Faculty;
+
+-- Trim whitespace from student names
+SELECT TRIM(name) FROM Students;
+
+-- Replace NULL emails with placeholder
+SELECT IFNULL(email,'Email Not Provided') FROM Students;
+```
+
+---
+
+### 🪟 10. Window Functions
+
+```sql
+-- Rank students by marks (highest first)
+SELECT student_id, marks_obtained,
+  RANK() OVER (ORDER BY marks_obtained DESC) AS rank_no
+FROM Grades;
+
+-- Cumulative attendance count per student
+SELECT student_id,
+  COUNT(*) OVER (PARTITION BY student_id) AS total_attendance
+FROM Attendance;
+
+-- Running total of enrollments per month
+SELECT MONTH(enrollment_date) AS month,
+  COUNT(*) OVER (ORDER BY MONTH(enrollment_date)) AS running_total
+FROM Enrollments;
+```
+
+---
+
+### 🔀 11. CASE Expressions
+
+```sql
+-- Student performance category based on marks
+SELECT student_id, marks_obtained,
+  CASE
+    WHEN marks_obtained > 90 THEN 'Excellent'
+    WHEN marks_obtained BETWEEN 75 AND 90 THEN 'Good'
+    ELSE 'Needs Improvement'
+  END AS performance
+FROM Grades;
+
+-- Attendance regularity category
+SELECT student_id,
+  CASE
+    WHEN COUNT(CASE WHEN status='Present' THEN 1 END)*100/COUNT(*) > 80 THEN 'Regular'
+    WHEN COUNT(CASE WHEN status='Present' THEN 1 END)*100/COUNT(*) BETWEEN 50 AND 80 THEN 'Irregular'
+    ELSE 'Defaulter'
+  END AS category
+FROM Attendance
+GROUP BY student_id;
+
+```
+
+## 🔗 Entity Relationships
+
+```
+Departments  ◄──── Students ────► Enrollments ────► Courses ◄──── Faculty
+                      │                                  │
+                      ▼                                  ▼
+                  Attendance                           Grades
+```
+
+- **One Department** → Many Students / Faculty
+- **One Student** → Many Enrollments, Attendance Records, Grades
+- **One Faculty** → Many Courses
+- **One Course** → Many Enrollments, Attendance Records, Grades
+
+## 🔐 Constraints & Keys Summary
+
+| Table | Primary Key | Foreign Key(s) | Special Constraint |
+|:---|:---:|:---|:---|
+| `Departments` | department_id | — | — |
+| `Students` | student_id | department_id → Departments | — |
+| `Faculty` | faculty_id | department_id → Departments | — |
+| `Courses` | course_id | faculty_id → Faculty | — |
+| `Enrollments` | enrollment_id | student_id, course_id | `UNIQUE(student_id, course_id)` |
+| `Attendance` | attendance_id | student_id, course_id | — |
+| `Grades` | grade_id | student_id, course_id | — |
+
+---
+## 🧠 SQL Concepts 
+
+| # | Concept | Topics Practiced |
+|:---:|:---|:---|
+| 1 | **DDL** | `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE` |
+| 2 | **CRUD Operations** | `INSERT`, `UPDATE`, `DELETE`, `SELECT` |
+| 3 | **Clauses** | `WHERE`, `HAVING`, `LIMIT`, `ORDER BY`, `GROUP BY` |
+| 4 | **Operators** | `AND`, `OR`, `NOT`, `IN`, `BETWEEN`, `IS NULL` |
+| 5 | **Aggregate Functions** | `AVG()`, `COUNT()`, `MAX()`, `MIN()` |
+| 6 | **JOINs** | `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER` via UNION |
+| 7 | **Subqueries** | Scalar and correlated subqueries |
+| 8 | **Date Functions** | `MONTH()`, `YEAR()`, `CURDATE()`, `DATE_FORMAT()` |
+| 9 | **String Functions** | `UPPER()`, `TRIM()`, `IFNULL()` |
+| 10 | **Window Functions** | `RANK() OVER`, `COUNT() OVER`, `PARTITION BY` |
+| 11 | **CASE Expressions** | Performance labels, attendance categorization |
+
 
 ## ⚙️ SQL Concepts Covered
 
@@ -134,6 +414,7 @@ This project demonstrates a wide range of SQL concepts through practical queries
 
 ---
 
+
 ## 🚀 How to Run
 
 1. Open **MySQL Workbench** or any MySQL-compatible client.
@@ -149,40 +430,10 @@ This project demonstrates a wide range of SQL concepts through practical queries
 
 ---
 
-## 📌 Sample Queries
 
-```sql
--- Top scoring students
-SELECT * FROM Grades ORDER BY marks_obtained DESC LIMIT 10;
-
--- Students in Computer Science department
-SELECT s.* FROM Students s
-JOIN Departments d ON s.department_id = d.department_id
-WHERE d.department_name = 'Computer Science';
-
--- Student performance classification
-SELECT student_id, marks_obtained,
-  CASE
-    WHEN marks_obtained > 90 THEN 'Excellent'
-    WHEN marks_obtained BETWEEN 75 AND 90 THEN 'Good'
-    ELSE 'Needs Improvement'
-  END AS performance
-FROM Grades;
-
--- Rank students by marks
-SELECT student_id, marks_obtained,
-  RANK() OVER (ORDER BY marks_obtained DESC) AS rank_no
-FROM Grades;
-```
-
----
 
 ## 👨‍💻 Author
 
-> Built as a final SQL project covering end-to-end database design and querying concepts using MySQL.
-
+Dhruv Prajapati
 ---
 
-## 📜 License
-
-This project is created for **academic and learning purposes** only.
