@@ -1,92 +1,27 @@
+# 🎓 Student Management System — SQL Project
 
-<div align="center">
+![SQL](https://img.shields.io/badge/Database-MySQL-blue?style=for-the-badge&logo=mysql&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Complete-success?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Academic-orange?style=for-the-badge)
 
-# 🎓 Student Management System
-### — SQL Database Project —
-
-<br>
-
-![MySQL](https://img.shields.io/badge/MySQL-8.0+-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-DDL%20%7C%20DML%20%7C%20DQL-F97316?style=for-the-badge&logo=databricks&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Complete%20✓-22C55E?style=for-the-badge)
-![Tables](https://img.shields.io/badge/Tables-7-6366F1?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Academic-EC4899?style=for-the-badge)
-
-<br>
-
-> 💡 **A fully normalized relational database** that manages Students, Faculty, Courses,  
-> Enrollments, Attendance & Grades — covering every core SQL concept from DDL to Window Functions.
-
-</div>
+> A fully structured relational database project built with **MySQL**, covering real-world academic operations — from student enrollment and attendance tracking to grades and faculty management.
 
 ---
 
-## 📌 Table of Contents
-
-| # | Section |
-|---|---------|
-| 1 | [Project Overview](#-project-overview) |
-| 2 | [Database Schema & ER Diagram](#-database-schema--er-diagram) |
-| 3 | [Table: Departments](#1--departments) |
-| 4 | [Table: Students](#2--students) |
-| 5 | [Table: Faculty](#3--faculty) |
-| 6 | [Table: Courses](#4--courses) |
-| 7 | [Table: Enrollments](#5--enrollments) |
-| 8 | [Table: Attendance](#6--attendance) |
-| 9 | [Table: Grades](#7--grades) |
-| 10 | [SQL Concepts Covered](#-sql-concepts-covered) |
-| 11 | [Key Queries](#-key-queries-snapshot) |
-| 12 | [How to Run](#-how-to-run) |
-| 13 | [Constraints Summary](#-constraints--keys-summary) |
-
----
-
-## 🚀 Project Overview
-
-This project implements a **complete Student Management System** using MySQL. It models a real-world academic institution with:
-
-- 🏢 **10 Departments** — from Computer Science to Electronics  
-- 🎓 **10 Students** — with full personal & academic details  
-- 👩‍🏫 **10 Faculty Members** — assigned to departments and courses  
-- 📚 **10 Courses** — each taught by a dedicated faculty  
-- 📋 **Enrollment Tracking** — with duplicate-prevention constraints  
-- 📅 **Attendance Records** — Present / Absent / Late  
-- 🏆 **Grade Records** — Marks + Letter Grades per student per course  
-
----
-
-## 🗄️ Database Schema & ER Diagram
+## 📁 Repository Structure
 
 ```
-┌─────────────────┐         ┌──────────────────────────────────────────┐
-│   DEPARTMENTS   │◄────────│                 STUDENTS                  │
-│─────────────────│         │──────────────────────────────────────────│
-│ department_id PK│         │ student_id PK                             │
-│ department_name │         │ name, dob, gender, email                  │
-└────────▲────────┘         │ phone, address, admission_date            │
-         │                  │ department_id FK                          │
-         │                  └──────────┬───────────────────────────────┘
-         │                             │
-  ┌──────┴───────┐           ┌─────────▼──────────┐
-  │   FACULTY    │           │    ENROLLMENTS      │
-  │──────────────│           │────────────────────│
-  │ faculty_id PK│           │ enrollment_id PK    │
-  │ name, email  │           │ student_id FK       │
-  │ phone        │           │ course_id FK        │
-  │ dept_id FK   │           │ enrollment_date     │
-  └──────┬───────┘           └──────────┬──────────┘
-         │                              │
-  ┌──────▼───────┐           ┌──────────▼─────────┐    ┌──────────────┐
-  │   COURSES    │           │    ATTENDANCE       │    │    GRADES    │
-  │──────────────│           │────────────────────│    │──────────────│
-  │ course_id PK │           │ attendance_id PK    │    │ grade_id PK  │
-  │ course_name  │           │ student_id FK       │    │ student_id FK│
-  │ faculty_id FK│           │ course_id FK        │    │ course_id FK │
-  └──────────────┘           │ date, status        │    │ marks, grade │
-                             └─────────────────────┘    └──────────────┘
+📦 Student-Management-SQL/
+├── 📄 students.SQL          # Full SQL script (schema + data + queries)
+└── 📂 TABLES/               # Screenshots of all database tables
+    ├── s1.png               # Students table
+    ├── d1.png               # Departments table
+    ├── f1.png               # Faculty table
+    ├── c1.png               # Courses table
+    ├── e1.png               # Enrollments table
+    ├── a1.png               # Attendance table
+    └── g1.png               # Grades table
 ```
-
----
 
 ---
 
@@ -156,8 +91,8 @@ The database `d` consists of **7 interrelated tables** following proper normaliz
 > Marks obtained and letter grade assigned per student per course.
 
 ![Grades Table](TABLES/g1.png)
-## 📋 SQL Queries Reference
 
+---
 ### 🔧 1. CRUD Operations
 
 ```sql
@@ -393,6 +328,7 @@ GROUP BY student_id;
 ```
 
 ---
+
 ## ⚙️ SQL Concepts Covered
 
 This project demonstrates a wide range of SQL concepts through practical queries:
@@ -433,110 +369,55 @@ This project demonstrates a wide range of SQL concepts through practical queries
 
 ---
 
-
-
-## 🧠 SQL Concepts Covered
-
-| # | Concept | Topics Practiced |
-|:---:|:---|:---|
-| 1 | **DDL** | `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE` |
-| 2 | **CRUD Operations** | `INSERT`, `UPDATE`, `DELETE`, `SELECT` |
-| 3 | **Clauses** | `WHERE`, `HAVING`, `LIMIT`, `ORDER BY`, `GROUP BY` |
-| 4 | **Operators** | `AND`, `OR`, `NOT`, `IN`, `BETWEEN`, `IS NULL` |
-| 5 | **Aggregate Functions** | `AVG()`, `COUNT()`, `MAX()`, `MIN()` |
-| 6 | **JOINs** | `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, `FULL OUTER` via UNION |
-| 7 | **Subqueries** | Scalar subqueries, correlated subqueries |
-| 8 | **Date Functions** | `MONTH()`, `YEAR()`, `CURDATE()`, `DATE_FORMAT()` |
-| 9 | **String Functions** | `UPPER()`, `TRIM()`, `IFNULL()` |
-| 10 | **Window Functions** | `RANK() OVER`, `COUNT() OVER`, `PARTITION BY` |
-| 11 | **CASE Expressions** | Conditional performance & attendance categorization |
-
----
-
-
-## 🔐 Constraints & Keys Summary
-
-| Table | Primary Key | Foreign Key(s) | Special Constraint |
-|:---|:---:|:---|:---|
-| `Departments` | department_id | — | — |
-| `Students` | student_id | department_id → Departments | — |
-| `Faculty` | faculty_id | department_id → Departments | — |
-| `Courses` | course_id | faculty_id → Faculty | — |
-| `Enrollments` | enrollment_id | student_id, course_id | `UNIQUE(student_id, course_id)` |
-| `Attendance` | attendance_id | student_id, course_id | — |
-| `Grades` | grade_id | student_id, course_id | — |
-
----
-
 ## 🚀 How to Run
 
-**Step 1 — Open MySQL**
-```bash
-mysql -u root -p
-```
+1. Open **MySQL Workbench** or any MySQL-compatible client.
+2. Run the `students.SQL` file:
+   ```sql
+   SOURCE path/to/students.SQL;
+   ```
+3. Switch to the database:
+   ```sql
+   USE d;
+   ```
+4. Execute any query from the script to explore the data.
 
-**Step 2 — Run the SQL file**
-```bash
-SOURCE /path/to/students.SQL;
-```
+---
 
-**Step 3 — Verify setup**
+## 📌 Sample Queries
+
 ```sql
-USE d;
-SHOW TABLES;
-SELECT * FROM Students;
-```
+-- Top scoring students
+SELECT * FROM Grades ORDER BY marks_obtained DESC LIMIT 10;
 
-**Expected Tables:**
-```
-+─────────────────+
-| Tables_in_d     |
-+─────────────────+
-| Attendance      |
-| Courses         |
-| Departments     |
-| Enrollments     |
-| Faculty         |
-| Grades          |
-| Students        |
-+─────────────────+
-```
+-- Students in Computer Science department
+SELECT s.* FROM Students s
+JOIN Departments d ON s.department_id = d.department_id
+WHERE d.department_name = 'Computer Science';
 
----
+-- Student performance classification
+SELECT student_id, marks_obtained,
+  CASE
+    WHEN marks_obtained > 90 THEN 'Excellent'
+    WHEN marks_obtained BETWEEN 75 AND 90 THEN 'Good'
+    ELSE 'Needs Improvement'
+  END AS performance
+FROM Grades;
 
-## 📁 Project Files
-
-```
-StudentManagementSystem/
-│
-├── 📄 students.SQL          ← Full schema + seed data + all queries
-├── 📘 README.md             ← This documentation
-│
-└── 📸 Screenshots/
-    ├── STUDENTS.png
-    ├── Faculty.png
-    ├── DEPARTMENTS.png
-    ├── Courses.png
-    ├── Enrollments.png
-    ├── Attendance.png
-    └── Grades.png
+-- Rank students by marks
+SELECT student_id, marks_obtained,
+  RANK() OVER (ORDER BY marks_obtained DESC) AS rank_no
+FROM Grades;
 ```
 
 ---
+
 ## 👨‍💻 Author
 
-**Dhruv Prajapati**
+> Built as a final SQL project covering end-to-end database design and querying concepts using MySQL.
 
-<div align="center">
+---
 
-### 🌟 Built with passion for learning SQL 🌟
+## 📜 License
 
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Normalized](https://img.shields.io/badge/Database-Normalized-success?style=flat-square)
-![Academic](https://img.shields.io/badge/Project-Academic-blueviolet?style=flat-square)
-
-> *"Data is the new oil — and SQL is the refinery."*
-
-⭐ **If this project helped you, give it a star!** ⭐
-
-</div>
+This project is created for **academic and learning purposes** only.
