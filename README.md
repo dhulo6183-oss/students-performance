@@ -573,6 +573,46 @@ GROUP BY student_id;
 ```
 
 ---
+## ⚙️ SQL Concepts Covered
+
+This project demonstrates a wide range of SQL concepts through practical queries:
+
+### 🔧 DDL & DML
+- `CREATE TABLE` with constraints (PRIMARY KEY, FOREIGN KEY, UNIQUE)
+- `INSERT`, `UPDATE`, `DELETE` (CRUD operations)
+
+### 🔍 Clauses & Operators
+- `WHERE`, `HAVING`, `LIMIT`
+- `AND`, `OR`, `NOT`, `BETWEEN`, `IN`
+
+### 📐 Joins
+| Join Type | Use Case |
+|-----------|----------|
+| `INNER JOIN` | Students with their department names |
+| `LEFT JOIN` | Students not enrolled in any course |
+| `RIGHT JOIN` | Courses without an assigned faculty |
+| `FULL OUTER JOIN` (via UNION) | Students with or without grades |
+
+### 📈 Aggregate & Window Functions
+- `AVG()`, `COUNT()`, `MAX()`, `MIN()`
+- `RANK() OVER (ORDER BY ...)` — student ranking by marks
+- `COUNT() OVER (PARTITION BY ...)` — cumulative attendance
+- Running totals using `ORDER BY` in window functions
+
+### 🧮 CASE Expressions
+- Student performance labels: *Excellent / Good / Needs Improvement*
+- Attendance categories: *Regular / Irregular / Defaulter*
+
+### 📅 Date & String Functions
+- `MONTH()`, `YEAR()`, `CURDATE()`, `DATE_FORMAT()`
+- `UPPER()`, `TRIM()`, `IFNULL()`
+
+### 🔗 Subqueries
+- Students with marks above average
+- Faculty not assigned to any course
+
+---
+
 
 
 ## 🧠 SQL Concepts Covered
