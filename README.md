@@ -88,254 +88,74 @@ This project implements a **complete Student Management System** using MySQL. It
 
 ---
 
-## 📊 All Tables — Schema + Data + Screenshots
+---
+
+## 🗄️ Database Schema
+
+The database `d` consists of **7 interrelated tables** following proper normalization and referential integrity using primary & foreign keys.
+
+### Entity Relationship Overview
+
+| Table | Description |
+|-------|-------------|
+| `Students` | Core student info — name, DOB, gender, contact, department |
+| `Departments` | 10 engineering departments |
+| `Faculty` | Faculty members linked to departments |
+| `Courses` | Courses taught by faculty |
+| `Enrollments` | Student ↔ Course mapping with enrollment date |
+| `Attendance` | Per-student, per-course daily attendance status |
+| `Grades` | Marks and letter grades per student per course |
 
 ---
 
-### 1. 🏢 Departments
+## 📸 Table Screenshots
 
-> Stores all academic departments available in the institution.
+### 👨‍🎓 Students
+> Stores personal and academic details of each student.
 
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `department_id` | INT | `PRIMARY KEY` | Unique department identifier |
-| `department_name` | VARCHAR(50) | NOT NULL | Name of the department |
-
-**Data:**
-
-| department_id | department_name |
-|:---:|:---|
-| 1 | Computer Science |
-| 2 | Mechanical |
-| 3 | Civil |
-| 4 | Electrical |
-| 5 | IT |
-| 6 | AI |
-| 7 | Data Science |
-| 8 | Chemical |
-| 9 | Automobile |
-| 10 | Electronics |
-
-**📸 MySQL Output:**
-
-(DEPARTMENTS.png)
+![Students Table](TABLES/s1.png)
 
 ---
 
-### 2. 🎓 Students
+### 🏛️ Departments
+> Lists all 10 engineering departments available in the institution.
 
-> Stores complete personal and academic information for every student.
-
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `student_id` | INT | `PRIMARY KEY` | Unique student identifier |
-| `name` | VARCHAR(50) | — | Full name |
-| `dob` | DATE | — | Date of birth |
-| `gender` | VARCHAR(10) | — | Male / Female |
-| `email` | VARCHAR(100) | — | Email address |
-| `phone_number` | VARCHAR(15) | — | Contact number |
-| `address` | VARCHAR(100) | — | Residential address |
-| `admission_date` | DATE | — | Date of admission |
-| `department_id` | INT | `FOREIGN KEY → Departments` | Enrolled department |
-
-**Data:**
-
-| student_id | name | dob | gender | email | phone_number | address | admission_date | dept_id |
-|:---:|:---|:---:|:---:|:---|:---:|:---:|:---:|:---:|
-| 1 | Amit | 2002-01-01 | Male | amit@gmail.com | 9876543210 | Surat | 2022-06-01 | 1 |
-| 2 | Riya | 2002-02-02 | Female | riya@gmail.com | 9876543211 | Delhi | 2022-06-01 | 1 |
-| 3 | Rahul | 2002-03-03 | Male | rahul@gmail.com | 9876543212 | Mumbai | 2022-06-01 | 2 |
-| 4 | Sneha | 2002-04-04 | Female | sneha@gmail.com | 9876543213 | Pune | 2022-06-01 | 3 |
-| 5 | Karan | 2002-05-05 | Male | karan@gmail.com | 9876543214 | Surat | 2022-06-01 | 1 |
-| 6 | Neha | 2002-06-06 | Female | neha@gmail.com | 9876543215 | Delhi | 2022-06-01 | 2 |
-| 7 | Vikas | 2002-07-07 | Male | vikas@gmail.com | 9876543216 | Mumbai | 2022-06-01 | 1 |
-| 8 | Pooja | 2002-08-08 | Female | pooja@gmail.com | 9876543217 | Surat | 2022-06-01 | 4 |
-| 9 | Arjun | 2002-09-09 | Male | arjun@gmail.com | 9876543218 | Delhi | 2022-06-01 | 1 |
-| 10 | Meera | 2002-10-10 | Female | meera@gmail.com | 9876543219 | Pune | 2022-06-01 | 3 |
-
-**📸 MySQL Output:**
-
-![Students Table](STUDENTS.png)
+![Departments Table](TABLES/d1.png)
 
 ---
 
-### 3. 👩‍🏫 Faculty
+### 👨‍🏫 Faculty
+> Faculty members with their contact info and department assignment.
 
-> Stores all faculty members and their department assignments.
-
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `faculty_id` | INT | `PRIMARY KEY` | Unique faculty identifier |
-| `name` | VARCHAR(50) | — | Full name |
-| `email` | VARCHAR(100) | — | Email address |
-| `phone_number` | VARCHAR(15) | — | Contact number |
-| `department_id` | INT | `FOREIGN KEY → Departments` | Assigned department |
-
-**Data:**
-
-| faculty_id | name | email | phone_number | department_id |
-|:---:|:---|:---|:---:|:---:|
-| 1 | Dr Sharma | sharma@gmail.com | 9123456780 | 1 |
-| 2 | Dr Patel | patel@gmail.com | 9123456781 | 2 |
-| 3 | Dr Khan | khan@gmail.com | 9123456782 | 3 |
-| 4 | Dr Mehta | mehta@gmail.com | 9123456783 | 4 |
-| 5 | Dr Rao | rao@gmail.com | 9123456784 | 5 |
-| 6 | Dr Singh | singh@gmail.com | 9123456785 | 6 |
-| 7 | Dr Das | das@gmail.com | 9123456786 | 7 |
-| 8 | Dr Iyer | iyer@gmail.com | 9123456787 | 8 |
-| 9 | Dr Verma | verma@gmail.com | 9123456788 | 9 |
-| 10 | Dr Joshi | joshi@gmail.com | 9123456789 | 10 |
-
-**📸 MySQL Output:**
-
-![Faculty Table](Faculty.png)
+![Faculty Table](TABLES/f1.png)
 
 ---
 
-### 4. 📚 Courses
+### 📚 Courses
+> Courses offered, each mapped to a faculty member.
 
-> Stores all courses and the faculty assigned to teach them.
-
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `course_id` | INT | `PRIMARY KEY` | Unique course identifier |
-| `course_name` | VARCHAR(50) | — | Name of the course |
-| `faculty_id` | INT | `FOREIGN KEY → Faculty` | Teaching faculty |
-
-**Data:**
-
-| course_id | course_name | faculty_id |
-|:---:|:---|:---:|
-| 1 | DBMS | 1 |
-| 2 | Thermodynamics | 2 |
-| 3 | Structures | 3 |
-| 4 | Circuits | 4 |
-| 5 | AI Basics | 5 |
-| 6 | ML | 6 |
-| 7 | Data Mining | 7 |
-| 8 | Chemistry | 8 |
-| 9 | Automobile Engg | 9 |
-| 10 | Electronics | 10 |
-
-**📸 MySQL Output:**
-
-![Courses Table](Courses.png)
+![Courses Table](TABLES/c1.png)
 
 ---
 
-### 5. 📝 Enrollments
+### 📋 Enrollments
+> Records which student enrolled in which course and when.
 
-> Tracks which student enrolled in which course. A composite `UNIQUE` constraint prevents any duplicate enrollments.
-
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `enrollment_id` | INT | `PRIMARY KEY` | Unique enrollment ID |
-| `student_id` | INT | `FOREIGN KEY → Students` | Enrolled student |
-| `course_id` | INT | `FOREIGN KEY → Courses` | Enrolled course |
-| `enrollment_date` | DATE | — | Date of enrollment |
-| *(composite)* | — | `UNIQUE(student_id, course_id)` | No duplicate enrollments |
-
-**Data:**
-
-| enrollment_id | student_id | course_id | enrollment_date |
-|:---:|:---:|:---:|:---:|
-| 1 | 1 | 1 | 2022-07-01 |
-| 2 | 2 | 2 | 2022-07-02 |
-| 3 | 3 | 3 | 2022-07-03 |
-| 4 | 4 | 4 | 2022-07-04 |
-| 5 | 5 | 5 | 2022-07-05 |
-| 6 | 6 | 6 | 2022-07-06 |
-| 7 | 7 | 7 | 2022-07-07 |
-| 8 | 8 | 8 | 2022-07-08 |
-| 9 | 9 | 9 | 2022-07-09 |
-| 10 | 10 | 10 | 2022-07-10 |
-
-**📸 MySQL Output:**
-
-![Enrollments Table](Enrollments.png)
+![Enrollments Table](TABLES/e1.png)
 
 ---
 
-### 6. 📅 Attendance
+### 🗓️ Attendance
+> Daily attendance records with status: Present / Absent / Late.
 
-> Records daily attendance per student per course — status can be Present, Absent, or Late.
-
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `attendance_id` | INT | `PRIMARY KEY` | Unique attendance record |
-| `student_id` | INT | `FOREIGN KEY → Students` | Student reference |
-| `course_id` | INT | `FOREIGN KEY → Courses` | Course reference |
-| `attendance_date` | DATE | — | Date of class |
-| `status` | VARCHAR(10) | — | `Present` / `Absent` / `Late` |
-
-**Data:**
-
-| attendance_id | student_id | course_id | attendance_date | status |
-|:---:|:---:|:---:|:---:|:---:|
-| 1 | 1 | 1 | 2022-07-02 | ✅ Present |
-| 2 | 2 | 2 | 2022-07-03 | ❌ Absent |
-| 3 | 3 | 3 | 2022-07-04 | ✅ Present |
-| 4 | 4 | 4 | 2022-07-05 | ⏰ Late |
-| 5 | 5 | 5 | 2022-07-06 | ✅ Present |
-| 6 | 6 | 6 | 2022-07-07 | ❌ Absent |
-| 7 | 7 | 7 | 2022-07-08 | ✅ Present |
-| 8 | 8 | 8 | 2022-07-09 | ⏰ Late |
-| 9 | 9 | 9 | 2022-07-10 | ✅ Present |
-| 10 | 10 | 10 | 2022-07-11 | ❌ Absent |
-
-**📸 MySQL Output:**
-
-![Attendance Table](Attendance.png)
+![Attendance Table](TABLES/a1.png)
 
 ---
 
-### 7. 🏆 Grades
+### 📊 Grades
+> Marks obtained and letter grade assigned per student per course.
 
-> Stores marks and letter grades each student received per course.
-
-**Schema:**
-
-| Column | Type | Constraint | Description |
-|--------|------|-----------|-------------|
-| `grade_id` | INT | `PRIMARY KEY` | Unique grade record |
-| `student_id` | INT | `FOREIGN KEY → Students` | Student reference |
-| `course_id` | INT | `FOREIGN KEY → Courses` | Course reference |
-| `marks_obtained` | INT | — | Marks scored (out of 100) |
-| `grade` | VARCHAR(2) | — | Letter grade: A / B / C / D |
-
-**Data:**
-
-| grade_id | student_id | course_id | marks_obtained | grade | performance |
-|:---:|:---:|:---:|:---:|:---:|:---|
-| 1 | 1 | 1 | 85 | 🥇 A | Excellent |
-| 2 | 2 | 2 | 75 | 🥈 B | Good |
-| 3 | 3 | 3 | 65 | 🥉 C | Average |
-| 4 | 4 | 4 | 55 | D | Below Average |
-| 5 | 5 | 5 | 95 | 🥇 A | Excellent |
-| 6 | 6 | 6 | 45 | D | Below Average |
-| 7 | 7 | 7 | 88 | 🥇 A | Excellent |
-| 8 | 8 | 8 | 70 | 🥈 B | Good |
-| 9 | 9 | 9 | 92 | 🥇 A | Excellent |
-| 10 | 10 | 10 | 60 | 🥉 C | Average |
-
-**📸 MySQL Output:**
-
-![Grades Table](Grades.png)
-
----
-
+![Grades Table](TABLES/g1.png)
 ## 📋 SQL Queries Reference
 
 ### 🔧 1. CRUD Operations
