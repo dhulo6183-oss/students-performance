@@ -50,49 +50,44 @@ The database `d` consists of **7 interrelated tables** following proper normaliz
 ### 👨‍🎓 Students
 > Stores personal and academic details of each student.
 
-![Students Table](TABLES/s1.png)
 
 ---
 
 ### 🏛️ Departments
 > Lists all 10 engineering departments available in the institution.
 
-![Departments Table](TABLES/d1.png)
 
 ---
 
 ### 👨‍🏫 Faculty
 > Faculty members with their contact info and department assignment.
 
-![Faculty Table](TABLES/f1.png)
+
 
 ---
 
 ### 📚 Courses
 > Courses offered, each mapped to a faculty member.
 
-![Courses Table](TABLES/c1.png)
 
 ---
 
 ### 📋 Enrollments
 > Records which student enrolled in which course and when.
 
-![Enrollments Table](TABLES/e1.png)
 
 ---
 
 ### 🗓️ Attendance
 > Daily attendance records with status: Present / Absent / Late.
 
-![Attendance Table](TABLES/a1.png)
 
 ---
 
 ### 📊 Grades
 > Marks obtained and letter grade assigned per student per course.
 
-![Grades Table](TABLES/g1.png)
+
 
 ---
 ### 🔧 1. CRUD Operations
